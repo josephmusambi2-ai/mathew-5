@@ -1,0 +1,488 @@
+/* =========================================================
+   SMOKIE POS — SHARED STYLESHEET
+   Mobile-first. Green theme with a "hot coals" ember accent.
+   Design tokens live here as CSS variables — change a value
+   once and it updates the whole app.
+   ========================================================= */
+
+:root {
+  /* --- Colors ---
+     Green = the brand + money/positive actions.
+     Ember = heat, urgency, totals, warnings — like coals
+     under the grill. Sage = a soft, food-friendly backdrop
+     instead of clinical white. */
+  --color-green-dark: #0b6e4f;
+  --color-green: #14915f;
+  --color-green-deep: #095c40;
+  --color-green-light: #e5f4ec;
+
+  --color-ember: #e8590c;
+  --color-ember-deep: #c2410c;
+  --color-ember-light: #fdece0;
+
+  --color-charcoal: #241d17;      /* smoky near-black, used sparingly */
+  --color-bg: #f4f8f4;             /* soft sage page background */
+  --color-card: #ffffff;
+  --color-text: #221d18;
+  --color-text-muted: #6b7268;
+  --color-border: #e3ebe4;
+
+  --color-danger: #cf3a2e;
+  --color-danger-light: #fbeae8;
+
+  /* --- Type scale --- */
+  --font-display: 'Fredoka', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+  --fs-xl: 1.9rem;
+  --fs-lg: 1.35rem;
+  --fs-md: 1.05rem;
+  --fs-sm: 0.92rem;
+  --fs-xs: 0.78rem;
+
+  /* --- Spacing / shape --- */
+  --radius: 18px;
+  --radius-sm: 12px;
+  --gap: 12px;
+  --shadow: 0 3px 14px rgba(11, 110, 79, 0.10);
+  --shadow-lift: 0 6px 20px rgba(36, 29, 23, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body { padding-bottom: 32px; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0 0 4px 0;
+  color: var(--color-green-dark);
+  letter-spacing: 0.01em;
+}
+
+a { color: var(--color-green-dark); }
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+.app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  min-height: 100vh;
+}
+
+/* Topbar: charcoal, with a thin grill-grate texture and an
+   ember underline — a nod to the smokie grill without being
+   literal or heavy-handed. */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    repeating-linear-gradient(
+      100deg,
+      rgba(255,255,255,0.035) 0px,
+      rgba(255,255,255,0.035) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(135deg, var(--color-charcoal), #34291f 65%, var(--color-green-deep));
+  color: #fff;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-ember), var(--color-green));
+}
+
+.topbar h1 {
+  color: #fff;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.topbar .subtitle {
+  font-size: var(--fs-xs);
+  color: #d7ecdf;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: var(--gap);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+}
+
+.card-title {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* Signature element: the current-sale total looks like a torn
+   receipt ticket — dashed edge + punched notches on each side. */
+.ticket-card {
+  position: relative;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  padding: 20px 16px 18px;
+  margin-bottom: var(--gap);
+  box-shadow: var(--shadow-lift);
+  border-bottom: 2px dashed var(--color-border);
+  text-align: center;
+}
+
+.ticket-card::before,
+.ticket-card::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  width: 20px;
+  height: 20px;
+  background: var(--color-bg);
+  border-radius: 50%;
+}
+.ticket-card::before { left: -10px; }
+.ticket-card::after { right: -10px; }
+
+.ticket-label {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.ticket-amount {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--color-ember);
+  line-height: 1.15;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  font-family: var(--font-display);
+  border-radius: var(--radius);
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-green), var(--color-green-deep));
+  text-align: center;
+  box-shadow: 0 3px 0 var(--color-green-deep);
+  transition: transform 0.05s ease, box-shadow 0.05s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-green-deep);
+}
+
+.btn-secondary {
+  background: var(--color-card);
+  color: var(--color-green-dark);
+  border: 2px solid var(--color-green);
+  box-shadow: none;
+}
+.btn-secondary:active { transform: scale(0.98); }
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--color-danger), #a92c22);
+  box-shadow: 0 3px 0 #a92c22;
+}
+
+.btn-outline-danger {
+  background: var(--color-card);
+  color: var(--color-danger);
+  border: 2px solid var(--color-danger);
+  box-shadow: none;
+}
+.btn-outline-danger:active { transform: scale(0.98); }
+
+.btn-block-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Big product tile on the Seller Dashboard */
+.btn-product {
+  background: linear-gradient(160deg, var(--color-green), var(--color-green-deep));
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 16px 10px 14px;
+  text-align: center;
+  box-shadow: 0 3px 0 var(--color-green-deep);
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.btn-product:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-green-deep);
+}
+
+.btn-product .product-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.btn-product .product-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.btn-product .product-plus {
+  font-size: var(--fs-xs);
+  opacity: 0.85;
+}
+
+.btn-product .product-qty {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  background: rgba(255,255,255,0.18);
+  border-radius: 999px;
+  min-width: 44px;
+  padding: 0 8px;
+}
+
+.btn-product .product-total {
+  font-size: var(--fs-xs);
+  opacity: 0.9;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-bottom: 16px;
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+label {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  font-size: var(--fs-md);
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-border);
+  background: #fff;
+  color: var(--color-text);
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-green);
+}
+
+/* =========================================================
+   STAT BOXES
+   ========================================================= */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  background: var(--color-green-light);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+  border-left: 4px solid var(--color-green);
+}
+
+.stat-box .stat-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--color-green-dark);
+}
+
+.stat-box .stat-label {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.stat-box.ember {
+  background: var(--color-ember-light);
+  border-left-color: var(--color-ember);
+}
+.stat-box.ember .stat-value { color: var(--color-ember-deep); }
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+th, td {
+  text-align: left;
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+th {
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+tbody tr:hover { background: var(--color-green-light); }
+
+/* =========================================================
+   UTILITY
+   ========================================================= */
+
+.text-center { text-align: center; }
+.text-muted { color: var(--color-text-muted); }
+.text-danger { color: var(--color-danger); font-weight: 700; }
+
+.btn-delete-row {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+}
+.btn-delete-row:hover { background: var(--color-danger-bg, #fde8e8); }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mb-8 { margin-bottom: 8px; }
+.hidden { display: none !important; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.badge-online { background: var(--color-green-light); color: var(--color-green-dark); }
+.badge-offline { background: var(--color-danger-light); color: var(--color-danger); }
+
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  padding-bottom: 2px;
+}
+
+.nav-tabs button {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-text-muted);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  border: 1px solid var(--color-border);
+}
+
+.nav-tabs button.active {
+  background: linear-gradient(135deg, var(--color-charcoal), var(--color-green-deep));
+  color: #fff;
+  border-color: transparent;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 26px 12px;
+  color: var(--color-text-muted);
+}
+
+/* Future-feature placeholder cards (Coming Soon tab) */
+.future-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-green-light);
+  margin-bottom: 8px;
+}
+.future-item .future-icon { font-size: 1.4rem; }
+.future-item .future-text { flex: 1; }
+.future-item .future-title { font-weight: 700; color: var(--color-green-dark); font-size: var(--fs-sm); }
+.future-item .future-desc { font-size: var(--fs-xs); color: var(--color-text-muted); }

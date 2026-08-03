@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Smokie POS — Seller</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <div class="topbar">
+      <div>
+        <h1>🔥 Seller</h1>
+        <div class="subtitle" id="seller-subtitle">Not logged in</div>
+      </div>
+      <span id="sync-badge" class="badge badge-offline">Offline</span>
+    </div>
+
+    <!-- ============ LOGIN SCREEN ============ -->
+    <div id="login-screen">
+      <div class="card">
+        <h2>Start Selling</h2>
+        <p class="text-muted">Enter your details to begin. No password needed.</p>
+
+        <label for="seller-name">Your Name</label>
+        <input type="text" id="seller-name" placeholder="e.g. John Mwangi" />
+
+        <label for="seller-phone">Phone Number</label>
+        <input type="tel" id="seller-phone" placeholder="e.g. 0712345678" />
+
+        <button class="btn" id="start-selling-btn">START SELLING</button>
+      </div>
+      <a href="index.html" style="text-decoration:none;">
+        <button class="btn btn-secondary">⬅ Back</button>
+      </a>
+    </div>
+
+    <!-- ============ DASHBOARD SCREEN ============ -->
+    <div id="dashboard-screen" class="hidden">
+
+      <div class="ticket-card">
+        <div class="ticket-label">Current Sale Total</div>
+        <div class="ticket-amount">KSh <span id="cart-total">0</span></div>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+        <!-- Product buttons are generated automatically by seller.js -->
+      </div>
+
+      <div class="btn-block-row mb-8">
+        <button class="btn btn-outline-danger" id="undo-btn">↩ Undo</button>
+        <button class="btn btn-secondary" id="reset-btn">Reset Today's Sale</button>
+      </div>
+
+      <button class="btn" id="finish-sale-btn">✅ FINISH SALE</button>
+
+      <div class="card mt-16">
+        <div class="card-title">Today's Completed Sales</div>
+        <div id="today-sales-summary" class="text-muted">No sales yet today.</div>
+      </div>
+
+      <button class="btn btn-secondary mt-16" id="logout-btn">Log Out</button>
+    </div>
+
+  </div>
+
+  <script src="backend.js"></script>
+  <script src="products.js"></script>
+  <script src="seller.js"></script>
+</body>
+</html>

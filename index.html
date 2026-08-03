@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Smokie POS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <div class="topbar">
+      <div>
+        <h1>🔥 Smokie POS</h1>
+        <div class="subtitle">Simple sales app</div>
+      </div>
+      <span id="sync-badge" class="badge badge-offline">Offline</span>
+    </div>
+
+    <div class="card text-center">
+      <h2>Who are you?</h2>
+      <p class="text-muted">Choose an option below to continue.</p>
+    </div>
+
+    <a href="seller.html" style="text-decoration:none;">
+      <button class="btn mb-8" style="margin-bottom:12px;">
+        🧑‍🍳 I'm the Seller
+      </button>
+    </a>
+
+    <a href="owner.html" style="text-decoration:none;">
+      <button class="btn btn-secondary">
+        👔 I'm the Owner
+      </button>
+    </a>
+
+    <p class="text-center text-muted mt-16" style="font-size: var(--fs-xs);">
+      Smokie POS — built for small Kenyan food businesses.
+    </p>
+  </div>
+
+  <!-- Connects to your Supabase project (see backend.js for setup).
+       If there is no internet on first load, the app below
+       will simply run in offline-only mode until a
+       connection is available. -->
+  <script src="backend.js"></script>
+</body>
+</html>
